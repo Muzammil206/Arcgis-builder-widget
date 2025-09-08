@@ -1,0 +1,11 @@
+{
+  "recoveryTrackerUrl": "https://your-recovery-tracker.com/explorer",
+  "enableDataAvailabilityFilter": true,
+  "defaultSpecies": "",
+  "showPopulationDetails": true,
+  "populationDataSourceId": "population_polygons_DS",
+  "watershedDataSourceId": "watershed_boundaries_DS",
+  "habitatDataSourceId": "fish_habitat_DS",
+  "monitoringSitesDataSourceId": "monitoring_sites_DS",
+  "webMapWidgetId": "map_1"
+}

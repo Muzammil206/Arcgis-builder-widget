@@ -1,0 +1,27 @@
+{
+  "name": "recovery-tracker-map",
+  "type": "widget",
+  "version": "1.0.0",
+  "exbVersion": "1.14.0",
+  "author": "ODFW",
+  "description": "Recovery Tracker Map widget for filtering salmon and steelhead populations",
+  "copyright": "",
+  "license": "http://www.apache.org/licenses/LICENSE-2.0",
+  "properties": {
+    "hasStyle": true,
+    "hasConfig": true,
+    "hasIcon": true,
+    "hasLocale": true,
+    "defaultSize": {
+      "width": 800,
+      "height": 600
+    }
+  },
+  "translatedLocales": ["en"],
+  "defaultLocale": "en",
+  "supportedThemes": ["default"],
+  "widgetProps": {
+    "supportInlineEditing": false,
+    "supportRepeat": false
+  }
+}
