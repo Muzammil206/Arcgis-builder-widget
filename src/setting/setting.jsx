@@ -2,20 +2,28 @@
 
 /** @jsx jsx */
 import { React } from "jimu-core"
-import type { AllWidgetSettingProps } from "jimu-for-builder"
 import { MapWidgetSelector } from "jimu-ui/advanced/setting-components"
-import type { WidgetConfig } from "../types"
 
-interface State {
-  recoveryTrackerUrl: string
-  populationDataSourceId: string
-  watershedDataSourceId: string
-  habitatDataSourceId: string
-  monitoringSitesDataSourceId: string
-}
+/**
+ * @typedef {Object} WidgetConfig
+ * @property {string} recoveryTrackerUrl
+ * @property {string} populationDataSourceId
+ * @property {string} watershedDataSourceId
+ * @property {string} habitatDataSourceId
+ * @property {string} monitoringSitesDataSourceId
+ */
 
-export default class Setting extends React.PureComponent<AllWidgetSettingProps<WidgetConfig>, State> {
-  constructor(props: AllWidgetSettingProps<WidgetConfig>) {
+/**
+ * @typedef {Object} State
+ * @property {string} recoveryTrackerUrl
+ * @property {string} populationDataSourceId
+ * @property {string} watershedDataSourceId
+ * @property {string} habitatDataSourceId
+ * @property {string} monitoringSitesDataSourceId
+ */
+
+export default class Setting extends React.PureComponent {
+  constructor(props) {
     super(props)
     this.state = {
       recoveryTrackerUrl: this.props.config?.recoveryTrackerUrl || "https://your-recovery-tracker.com/explorer",
@@ -26,14 +34,14 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<W
     }
   }
 
-  onMapWidgetSelected = (useMapWidgetIds: string[]) => {
+  onMapWidgetSelected = (useMapWidgetIds) => {
     this.props.onSettingChange({
       id: this.props.id,
       useMapWidgetIds: useMapWidgetIds,
     })
   }
 
-  onUrlChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  onUrlChange = (event) => {
     const url = event.target.value
     this.setState({ recoveryTrackerUrl: url })
 
@@ -43,9 +51,9 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<W
     })
   }
 
-  onDataSourceIdChange = (field: keyof State) => (event: React.ChangeEvent<HTMLInputElement>) => {
+  onDataSourceIdChange = (field) => (event) => {
     const value = event.target.value
-    this.setState({ [field]: value } as Pick<State, keyof State>)
+    this.setState({ [field]: value })
 
     this.props.onSettingChange({
       id: this.props.id,

@@ -3,9 +3,40 @@
   "enableDataAvailabilityFilter": true,
   "defaultSpecies": "",
   "showPopulationDetails": true,
+  "showMapInitially": false,
+  "enableSmoothTransitions": true,
+  "transitionDuration": 500,
+  "zoomPadding": 1.5,
   "populationDataSourceId": "population_polygons_DS",
   "watershedDataSourceId": "watershed_boundaries_DS",
   "habitatDataSourceId": "fish_habitat_DS",
   "monitoringSitesDataSourceId": "monitoring_sites_DS",
-  "webMapWidgetId": "map_1"
+  "webMapWidgetId": "map_1",
+  "cascadingFilters": {
+    "species": {
+      "enabled": true,
+      "distinctValues": true
+    },
+    "run": {
+      "enabled": true,
+      "distinctValues": true,
+      "dependsOn": "species"
+    },
+    "mpg": {
+      "enabled": true,
+      "distinctValues": true,
+      "dependsOn": ["species", "run"]
+    },
+    "population": {
+      "enabled": true,
+      "distinctValues": true,
+      "dependsOn": ["species", "run", "mpg"]
+    }
+  },
+  "mapBehavior": {
+    "hideInitially": true,
+    "zoomToSelection": true,
+    "filterOnSelection": true,
+    "smoothTransitions": true
+  }
 }
